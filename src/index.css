@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --club-navy: #050c1b;
+    --club-navy-soft: #0c1a36;
+    --club-sky: #38bdf8;
+    --club-sky-strong: #0ea5e9;
+    --club-gold: #f5c542;
+    --club-gold-dark: #9c7417;
+  }
+
+  body {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    background-color: var(--club-navy);
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Oswald', 'Manrope', sans-serif;
+  }
+
+  section[id], div[id] {
+    scroll-margin-top: 84px;
+  }
+}
+
+/* EA Sports FC 26 Shield Card Clip & Metallic Styles */
+.fc26-card-wrap {
+  perspective: 1100px;
+}
+
+.fc26-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 300 / 435;
+  border-radius: 22px 22px 46% 46% / 18px 18px 14% 14%;
+  clip-path: polygon(
+    14% 0%,
+    86% 0%,
+    100% 7%,
+    100% 80%,
+    84% 91%,
+    50% 100%,
+    16% 91%,
+    0% 80%,
+    0% 7%
+  );
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease;
+  transform-style: preserve-3d;
+}
+
+.fc26-card-wrap:hover .fc26-card {
+  transform: translateY(-8px) scale(1.025);
+  filter: drop-shadow(0 24px 32px rgba(56, 189, 248, 0.25));
+}
+
+.fc26-gold {
+  background:
+    radial-gradient(circle at 65% 22%, rgba(255, 248, 214, 0.55) 0%, rgba(246, 211, 101, 0.15) 38%, transparent 65%),
+    linear-gradient(148deg, #fff2b2 0%, #e7c059 22%, #c99628 52%, #f4d36e 76%, #9b6d13 100%);
+  color: #1f1705;
+}
+
+.fc26-totw {
+  background:
+    radial-gradient(circle at 65% 22%, rgba(56, 189, 248, 0.45) 0%, rgba(14, 165, 233, 0.12) 42%, transparent 70%),
+    linear-gradient(155deg, #10254b 0%, #071329 40%, #0d2247 72%, #061022 100%);
+  color: #f8fafc;
+}
+
+.fc26-hero {
+  background:
+    radial-gradient(circle at 68% 20%, rgba(125, 211, 252, 0.55) 0%, rgba(56, 189, 248, 0.2) 40%, transparent 68%),
+    linear-gradient(150deg, #0b4a78 0%, #07264a 38%, #0d3a6b 70%, #051833 100%);
+  color: #f8fafc;
+}
+
+.fc26-card::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  clip-path: polygon(
+    14% 0%,
+    86% 0%,
+    100% 7%,
+    100% 80%,
+    84% 91%,
+    50% 100%,
+    16% 91%,
+    0% 80%,
+    0% 7%
+  );
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.02) 32%,
+    rgba(255, 255, 255, 0) 55%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Holographic shimmer sweep on hover */
+.fc26-shimmer {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 65%
+  );
+  transform: translateX(-110%) rotate(12deg);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.fc26-card-wrap:hover .fc26-shimmer {
+  transform: translateX(115%) rotate(12deg);
+}
+
+/* Portrait feathered mask for clean FIFA cutout feel */
+.fc26-portrait-mask {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc26-card,
+  .fc26-shimmer {
+    transition: none;
+  }
+}
